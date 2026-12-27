@@ -202,6 +202,14 @@ footer a.pill .i{width:15px;height:15px;color:var(--accent-d)}
 .credit-copy span{display:block;margin-top:8px;color:#9fb6d2;font-size:13.5px;line-height:1.6}
 @media(max-width:820px){.credit-card{text-align:center;padding:26px 22px}
   }
+
+/* 宣传片 */
+#film{padding:58px 0 12px}
+.film{max-width:1080px;margin:0 auto;background:#0b1220;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(24,58,99,.18)}
+.film video{display:block;width:100%;height:auto;background:#05090f;aspect-ratio:16/9}
+.film figcaption{display:flex;align-items:center;gap:10px;padding:12px 18px;font-size:12.5px;color:var(--muted);background:#fff;border-top:1px solid var(--line)}
+.film figcaption b{color:var(--txt);font-weight:600}
+@media(max-width:700px){.film{border-radius:14px}.film figcaption{padding:10px 13px;font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -251,6 +259,7 @@ footer a.pill .i{width:15px;height:15px;color:var(--accent-d)}
     <img src="data:image/png;base64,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" alt="Aaim">
     <b>Aaim <span style="color:var(--muted);font-weight:500">Android</span></b>
     <div class="links">
+      <a class="opt" href="#film">宣传片</a>
       <a class="opt" href="#features">能做什么</a>
       <a class="opt" href="#scenes">能操控</a>
       <a class="opt" href="#limits">支持的能力</a>
@@ -295,6 +304,25 @@ footer a.pill .i{width:15px;height:15px;color:var(--accent-d)}
     </div>
   </div>
 </header>
+
+<section id="film">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="k">Film</div>
+      <h2>两分钟，看完它怎么干活</h2>
+      <p>从被弹窗挡住的那一下，到人走开、它自己把活干完。</p>
+    </div>
+    <figure class="film">
+      <video controls preload="metadata" playsinline poster="promo-poster.jpg" width="1920" height="1080">
+        <source src="promo.mp4" type="video/mp4">
+        浏览器不支持直接播放，<a href="promo.mp4">点这里下载这段视频</a>。
+      </video>
+      <figcaption><b>120 秒 · 1080p</b><span>片中界面与命令均为本机真实录制；末尾为出品信息</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+
 
 <section id="features">
   <div class="wrap">
@@ -578,6 +606,7 @@ footer a.pill .i{width:15px;height:15px;color:var(--accent-d)}
     <p style="margin-top:8px;opacity:.7">© <span id="y">2026</span> TSAI</p>
   </div>
   <p class="aaim-oss" style="margin:14px auto 0;text-align:center;font-size:13px;line-height:1.6;opacity:.8;color:inherit">开源地址：<a href="https://github.com/lugui906/aaim-desktop" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">github.com/lugui906/aaim-desktop</a> · <a href="https://github.com/lugui906/aaim-android" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">github.com/lugui906/aaim-android</a></p>
+  <p class="aaim-lic" style="margin:8px auto 0;text-align:center;font-size:12.5px;line-height:1.7;opacity:.72;color:inherit">许可证：Aaim 安卓版 GPL-3.0 · Aaim 网页版 MIT · 本页内容 CC BY-NC-SA 4.0 · <a href="https://github.com/lugui906/aaim-desktop/blob/main/LICENSE" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">GPL-3.0 全文</a></p>
 </footer>
 
 <div class="toast" id="toast">已复制</div>

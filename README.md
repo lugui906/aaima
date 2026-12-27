@@ -45,3 +45,9 @@ python3 -m http.server 8000
 
 介绍页内容依据工程源码与 `README-ANDROID.md` 编写。APK 本体不在此仓库，
 请通过上方的蓝奏云链接下载。
+
+## 许可证
+
+- **页面代码**（HTML / CSS / JavaScript）：MIT，见 [`LICENSE`](LICENSE)。
+- **页面内容**（文案、图片、截图、视频）：CC BY-NC-SA 4.0，见 [`CONTENT-LICENSE.md`](CONTENT-LICENSE.md)。
+- 本页介绍的产品许可证按项目区分：Aaim 网页版 / Aaim Chat MIT；Aaim 桌面版（Windows / Linux）GPL-3.0；Aaim 安卓版 GPL-3.0；TSAI-AI 应用集 GPL-3.0；TSAI-OS、TS SPARK、schoolnews 的应用源码未开源。
