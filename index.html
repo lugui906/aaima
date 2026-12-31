@@ -614,24 +614,35 @@ footer a.pill .i{width:15px;height:15px;color:var(--accent-d)}
 <script>
 (function(){
   "use strict";
-  document.getElementById('y').textContent = new Date().getFullYear();
+  document.getElementById('y').textContent = '2027';
 
   var toast = document.getElementById('toast'), t;
-  function showToast(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(function(){ toast.classList.remove('show'); }, 1600); }
+  function showToast(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(function(){ toast.classList.remove('show'); }, 1800); }
   function fallback(text){
-    try{ var a=document.createElement('textarea'); a.value=text; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.top='-1000px';
-      document.body.appendChild(a); a.select(); var ok=document.execCommand('copy'); document.body.removeChild(a); return ok; }catch(e){ return false; }
+    try{
+      var a=document.createElement('textarea'); a.value=text; a.setAttribute('readonly','');
+      a.style.position='fixed'; a.style.top='0'; a.style.left='-9999px'; a.style.opacity='0';
+      document.body.appendChild(a); a.focus(); a.select(); a.setSelectionRange(0, text.length);
+      var ok=document.execCommand('copy'); document.body.removeChild(a); return ok;
+    }catch(e){ return false; }
+  }
+  function copyText(text){
+    if(fallback(text)) return Promise.resolve(true);
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return false; });
+    }
+    return Promise.resolve(false);
   }
   Array.prototype.forEach.call(document.querySelectorAll('.copy'), function(btn){
     btn.addEventListener('click', function(){
       var text = btn.getAttribute('data-copy') || '';
-      var done = function(){
-        var old = btn.textContent; btn.textContent = '✓ 已复制'; btn.classList.add('done'); showToast('已复制到剪贴板');
-        setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1500);
-      };
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text) ? done() : showToast('复制失败，请手动选择'); });
-      }else{ fallback(text) ? done() : showToast('复制失败，请手动选择'); }
+      var label = btn.getAttribute('data-label') || btn.textContent;
+      copyText(text).then(function(ok){
+        btn.textContent = ok ? '✓ 已复制' : '复制失败';
+        btn.classList.toggle('done', ok);
+        showToast(ok ? '已复制到剪贴板' : '复制失败，请手动复制：' + text);
+        setTimeout(function(){ btn.textContent = label; btn.classList.remove('done'); }, 1600);
+      });
     });
   });
 
